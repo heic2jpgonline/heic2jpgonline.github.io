@@ -69,8 +69,8 @@
 <span>또는 파일을 선택하고 Ctrl+V로 붙여넣기도 가능합니다</span>
 <button class="btn" id="open-btn" type="button">사진 열기</button>
 <button class="quiet" id="sample-btn" type="button">샘플 사용</button>
-<input type="file" id="file-input" accept=".heic,.heif,.hif,image/heic,image/heif" multiple hidden>
-<input type="file" id="replace-input" accept=".heic,.heif,.hif,image/heic,image/heif" hidden>
+<input type="file" id="file-input" accept="image/*,.heic,.heif,.hif" multiple hidden>
+<input type="file" id="replace-input" accept="image/*,.heic,.heif,.hif" hidden>
 </div>
 <div class="tool-actions">
 <button class="btn" id="convert-btn" type="button" disabled>JPG로 변환</button>
@@ -207,7 +207,7 @@
 <nav><a href="/about/">소개</a><a href="/contact/">문의</a><a href="/privacy-policy/">개인정보 처리방침</a><a href="/disclaimer/">면책 조항</a><a href="/terms/">이용 약관</a></nav>
 </div></div></footer>
 <nav class="mobile-dock"><a href="/"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>홈</span></a><a href="/batch-heic-to-jpg/"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="13" height="13" rx="2"/><path d="M8 21h11a2 2 0 0 0 2-2V8"/></svg><span>일괄 변환</span></a><a href="/heif-to-jpg/"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M3 17l5-4 4 3 4-3 5 4"/></svg><span>HEIF</span></a><a href="/heic-to-jpeg/"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12"/><path d="M6 11l6 6 6-6"/><path d="M4 21h16"/></svg><span>JPEG</span></a><a href="/about/"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="0.5" fill="currentColor"/></svg><span>소개</span></a><a href="/contact/"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>문의</span></a></nav>
-<script>window.TOOL_TEXT={"loaded": "불러옴", "replace": "교체", "remove": "제거", "download": "다운로드", "day": "낮", "night": "밤", "loadedCount": "장의 사진을 불러왔습니다. JPG로 변환을 누르세요.", "ready": "개의 JPG 파일이 준비됐습니다. 개별 다운로드하거나 모두 ZIP으로 저장하세요.", "onlyHeic": "HEIC 또는 HEIF 사진을 선택하세요.", "loading": "브라우저에서 사진을 불러오는 중...", "converting": "브라우저에서 변환 중...", "done": "완료됐습니다. JPG 파일이 준비됐습니다.", "doneShort": "변환 완료", "decodeError": "이 파일을 읽을 수 없습니다. 손상됐을 수 있습니다.", "resultEmpty": "변환 후 JPG 파일이 여기에 표시됩니다.", "loadingShort": "불러오는 중...", "readyShort": "다운로드할 준비가 되었습니다."};</script>
-<script src="/assets/app.js?v=6f516c34" defer></script>
+<script>window.TOOL_TEXT={"loaded": "불러옴", "replace": "교체", "remove": "제거", "download": "다운로드", "day": "낮", "night": "밤", "loadedCount": "장의 사진을 불러왔습니다. JPG로 변환을 누르세요.", "ready": "개의 JPG 파일이 준비됐습니다. 개별 다운로드하거나 모두 ZIP으로 저장하세요.", "onlyHeic": "이미지 파일(HEIC, JPG, PNG 또는 WebP)을 선택하세요.", "loading": "브라우저에서 사진을 불러오는 중...", "converting": "브라우저에서 변환 중...", "done": "완료됐습니다. JPG 파일이 준비됐습니다.", "doneShort": "변환 완료", "decodeError": "이 파일을 읽을 수 없습니다. 손상됐을 수 있습니다.", "resultEmpty": "변환 후 JPG 파일이 여기에 표시됩니다.", "loadingShort": "불러오는 중...", "readyShort": "다운로드할 준비가 되었습니다."};</script>
+<script src="/assets/app.js?v=f4d5240a" defer></script>
 </body>
 </html>

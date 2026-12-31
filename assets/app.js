@@ -17,6 +17,13 @@ function isHeicFile(file) {
   var t = (file.type || "").toLowerCase();
   return /\.(heic|heif|hif)$/.test(n) || t === "image/heic" || t === "image/heif" || t === "image/heic-sequence" || t === "image/heif-sequence";
 }
+function isImageFile(file) {
+  if (!file) return false;
+  if (isHeicFile(file)) return true;
+  var n = (file.name || "").toLowerCase();
+  var t = (file.type || "").toLowerCase();
+  return t.indexOf("image/") === 0 || /\.(jpe?g|png|webp|gif|bmp|avif|tiff?)$/.test(n);
+}
 function clampQuality(q) {
   q = Number(q);
   if (!isFinite(q)) return 0.92;
@@ -104,7 +111,7 @@ function scaledSize(w, h, maxDim) {
   return { w: Math.max(1, Math.round(w * r)), h: Math.max(1, Math.round(h * r)) };
 }
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { formatBytes: formatBytes, jpgName: jpgName, isHeicFile: isHeicFile, clampQuality: clampQuality, crc32: crc32, makeZipBlob: makeZipBlob, scaledSize: scaledSize, dosDateTime: dosDateTime };
+  module.exports = { formatBytes: formatBytes, jpgName: jpgName, isHeicFile: isHeicFile, isImageFile: isImageFile, clampQuality: clampQuality, crc32: crc32, makeZipBlob: makeZipBlob, scaledSize: scaledSize, dosDateTime: dosDateTime };
 }
 if (typeof document !== "undefined") {
   document.addEventListener("DOMContentLoaded", function () {
@@ -188,7 +195,9 @@ if (typeof document !== "undefined") {
     function decodeFile(file) {
       return nativeDecode(file).then(function (r) {
         return { bitmap: r.img, w: r.img.naturalWidth, h: r.img.naturalHeight, previewUrl: r.url };
-      }).catch(function () {
+      }).catch(function (err) {
+        /* Common images (JPG, PNG, WebP) decode natively; only HEIC needs the bundled decoder. */
+        if (!isHeicFile(file)) throw err;
         return loadDecoder().then(function () {
           return window.heic2any({ blob: file, toType: "image/jpeg", quality: 0.92 });
         }).then(function (out) {
@@ -338,9 +347,9 @@ if (typeof document !== "undefined") {
     }
     function addFiles(fileList, replaceAt) {
       var files = Array.prototype.slice.call(fileList || []);
-      var heic = files.filter(isHeicFile);
+      var heic = files.filter(isImageFile);
       if (!heic.length) {
-        setStatus(t("onlyHeic", "Please choose HEIC or HEIF photos."));
+        setStatus(t("onlyHeic", "Please choose image files (HEIC, JPG, PNG or WebP)."));
         return Promise.resolve();
       }
       setStatus(t("loading", "Loading photos in your browser..."));
@@ -371,7 +380,7 @@ if (typeof document !== "undefined") {
             return convertItem(item);
           }).catch(function () {
             if (!item.bitmap) {
-              item.error = t("decodeError", "Could not read this file. It may be damaged or not a real HEIC photo.");
+              item.error = t("decodeError", "Could not read this file. It may be damaged or not a real image.");
             }
             render();
           });
