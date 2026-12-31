@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HEIF to JPG Converter Free Online</title>
+<meta name="description" content="Convert HEIF photos to JPG free in your browser. Works for .heif and .hif camera files too. No upload, no sign-up, ZIP download.">
+<link rel="canonical" href="https://heic2jpgonline.github.io/heif-to-jpg/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="HEIF to JPG Converter Free Online">
+<meta property="og:description" content="Convert HEIF photos to JPG free in your browser. Works for .heif and .hif camera files too. No upload, no sign-up, ZIP download.">
+<meta property="og:url" content="https://heic2jpgonline.github.io/heif-to-jpg/">
+<meta property="og:image" content="https://heic2jpgonline.github.io/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/style.css?v=7eeea551">
+<script>try{var th=localStorage.getItem("theme");if(th==="night"||th==="day")document.documentElement.setAttribute("data-theme",th);}catch(e){}</script>
+
+</head>
+<body>
+<header class="site-header">
+<a class="logo" href="/"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3" fill="#0b5ed7"/><circle cx="8.5" cy="10" r="2" fill="#ffffff"/><path d="M3 18l5.5-5 4 3.5L17 12l4 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2z" fill="#7ee0c3"/></svg><span>HEIC to JPG Converter</span></a>
+<nav class="main-nav" id="main-nav">
+<a href="/batch-heic-to-jpg/">Batch</a>
+<a href="/heif-to-jpg/">HEIF</a>
+<a href="/about/">About</a>
+<a href="/contact/">Contact</a>
+</nav>
+<select id="lang-select" aria-label="Language"><option value="en" selected>EN</option><option value="es">ES</option><option value="pt">PT</option><option value="fr">FR</option><option value="de">DE</option><option value="it">IT</option><option value="nl">NL</option><option value="pl">PL</option><option value="sv">SV</option><option value="no">NO</option><option value="da">DA</option><option value="cs">CS</option><option value="ro">RO</option><option value="uk">UK</option><option value="ru">RU</option><option value="tr">TR</option><option value="ar">AR</option><option value="id">ID</option><option value="ms">MS</option><option value="vi">VI</option><option value="th">TH</option><option value="tl">TL</option><option value="ja">JA</option><option value="ko">KO</option><option value="zh">ZH</option></select>
+<button id="theme-toggle" type="button">Night</button>
+<button id="nav-toggle" type="button" aria-label="Menu" aria-expanded="false">&#9776;</button>
+</header>
+<nav class="mobile-page-strip"><a href="/batch-heic-to-jpg/">Batch HEIC to JPG</a><a href="/heic-to-jpeg/">HEIC to JPEG</a><a href="/heif-to-jpg/">HEIF to JPG</a><a href="/iphone-photo-to-jpg/">iPhone Photo to JPG</a><a href="/heic-to-jpg-for-windows/">HEIC to JPG for Windows</a></nav>
+<main>
+<div class="hero"><div class="wrap"><h1>HEIF to JPG Converter</h1><p>HEIF is the container format behind HEIC photos. Apple uses the .heic extension for its HEIF images, while some Android phones and mirrorless cameras </p><span class="trust-pill">100% Private, Zero Upload</span></div></div>
+
+<div class="wrap"><div class="tool-card">
+<div class="tool-grid">
+<div>
+<div class="dropzone" id="dropzone">
+<strong>Drop your HEIC photos here</strong>
+<span>or choose files, you can also paste with Ctrl+V</span>
+<button class="btn" id="open-btn" type="button">Open Photos</button>
+<button class="quiet" id="sample-btn" type="button">Try Sample</button>
+<input type="file" id="file-input" accept=".heic,.heif,.hif,image/heic,image/heif" multiple hidden>
+<input type="file" id="replace-input" accept=".heic,.heif,.hif,image/heic,image/heif" hidden>
+</div>
+<div class="tool-actions">
+<button class="btn" id="convert-btn" type="button" disabled>Convert to JPG</button>
+<button class="quiet" id="reset-btn" type="button">Reset</button>
+</div>
+<details class="easy-details"><summary>More Options</summary>
+<div class="option-row"><label for="quality">JPG quality: <span id="quality-value">92%</span></label>
+<input type="range" id="quality" min="40" max="100" value="92"></div>
+<div class="option-row"><label for="max-dim">Maximum size</label>
+<select id="max-dim"><option value="0">Original size</option><option value="800">800 px</option><option value="1280">1280 px</option><option value="1920">1920 px</option><option value="2560">2560 px</option></select></div>
+</details>
+<p class="status" id="status" role="status"></p>
+</div>
+<div class="result-panel">
+<h2>Your JPG files</h2>
+<p class="result-empty" id="result-text">Your JPG files will appear here after conversion.</p>
+<button class="btn secondary" id="zip-btn" type="button" disabled>Download All as ZIP</button>
+</div>
+</div>
+<ul class="file-list" id="file-list"></ul>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="wrap"><section><h2>About this converter</h2><p>HEIF is the container format behind HEIC photos. Apple uses the .heic extension for its HEIF images, while some Android phones and mirrorless cameras save .heif or .hif files instead. All of them share the same problem: many computers, websites and forms cannot open them. This converter decodes HEIF files directly in your browser and saves standard JPG images that work everywhere.</p><ul><li>Supports .heic, .heif and .hif files from iPhones, Android phones and cameras.</li><li>Decoding runs locally with a bundled decoder, so no photo is uploaded to any server.</li><li>Batch conversion with a single ZIP download makes whole folders easy to handle.</li><li>Metadata such as location is not copied into the JPG, which keeps sharing safer.</li></ul></section>
+<section><h2>What is a HEIC file?</h2><p>HEIC is the photo format used by modern iPhones. It stores high quality images in small files, but many Windows programs, websites and upload forms still do not accept it. Converting HEIC to JPG makes the photo open almost anywhere, including older computers, office software, printers, government forms and social media uploaders that expect a standard JPG image.</p></section>
+<section><h2>How to convert HEIC to JPG</h2><ol class="steps"><li>Choose or drop one or more HEIC photos into the box above. You can add many photos at once, paste copied files, or try the sample photo first.</li><li>Press Convert to JPG. The conversion happens inside your browser, so no photo is uploaded to a server and no account is needed.</li><li>Download each JPG on its own, or save every converted photo together in one ZIP file for easy sharing and backup.</li></ol></section>
+<section><h2>Why use this HEIC to JPG converter</h2><div class="cards">
+<div class="card"><h3>Private by design</h3><p>Your photos are processed locally in your browser. Nothing is uploaded, nothing is stored on a server, and there is no tracking of your images.</p></div>
+<div class="card"><h3>Batch conversion</h3><p>Convert many HEIC photos at once and download everything together as a ZIP file, without account limits or daily caps.</p></div>
+<div class="card"><h3>No sign-up or watermark</h3><p>You do not need an account, email address or payment. The finished JPG files carry no watermark and no size penalty.</p></div>
+</div></section>
+<section><h2>JPG quality and file size</h2><p>A quality setting of 92 percent keeps the photo sharp at a sensible file size for sharing, printing and form uploads. Lower the quality when you need smaller files for email or strict upload limits. You can also cap the maximum dimension, which helps when a website asks for a photo below a fixed pixel size or file weight. The original photo on your device is never changed, so you can convert again with different settings at any time.</p></section>
+<section><h2>Privacy and photo data</h2><p>When a photo is converted here, it is saved again as a brand new JPG image. Location data, camera details and other metadata from the original HEIC file are not copied into the JPG. That makes the converted photo safer to share with offices, schools, marketplaces and public websites, because the new file contains the picture itself without the hidden details attached to the original.</p></section>
+
+<section><h2>Format comparison at a glance</h2>
+<table><thead><tr><th>Feature</th><th>HEIC / HEIF</th><th>JPG / JPEG</th></tr></thead><tbody>
+<tr><td>Typical file size</td><td>Small, about half of JPG</td><td>Larger for the same quality</td></tr>
+<tr><td>Windows support</td><td>Needs extra codec</td><td>Built in everywhere</td></tr>
+<tr><td>Android support</td><td>Newer phones only</td><td>All phones and tablets</td></tr>
+<tr><td>Websites and forms</td><td>Often rejected</td><td>Accepted almost always</td></tr>
+<tr><td>Print shops</td><td>Rarely accepted</td><td>Standard print format</td></tr>
+<tr><td>Metadata</td><td>Location, depth, camera data</td><td>Optional, removed here</td></tr>
+</tbody></table>
+<table><thead><tr><th>Photo size</th><th>Pixels</th><th>Good for</th></tr></thead><tbody>
+<tr><td>Passport photo</td><td>413 x 531 px</td><td>Forms and identity documents</td></tr>
+<tr><td>Small web image</td><td>800 x 600 px</td><td>Listings and documents</td></tr>
+<tr><td>HD image</td><td>1920 x 1080 px</td><td>Screens and presentations</td></tr>
+<tr><td>Full iPhone photo</td><td>4032 x 3024 px</td><td>Printing and archiving</td></tr>
+<tr><td>4K image</td><td>3840 x 2160 px</td><td>Large displays and prints</td></tr>
+</tbody></table>
+</section>
+
+<section class="faq"><h2>Frequently asked questions</h2>
+<details><summary>Does it work on Windows and Android?</summary><p>Yes. The converter runs in modern browsers on Windows, Mac, Android and iPhone, because the HEIC decoding happens inside the page itself rather than on a server.</p></details>
+<details><summary>Are my photos uploaded to a server?</summary><p>No. Conversion is fully local in your browser. You can test this by loading the page, turning off your internet connection, and converting a photo while offline.</p></details>
+<details><summary>Can I convert many photos at once?</summary><p>Yes. Add as many HEIC photos as your device can handle, convert them together, then download the full set as one ZIP file or save individual JPG files.</p></details>
+<details><summary>Will the photo quality stay good?</summary><p>The JPG is created from the full resolution image. At 92 percent quality the visible difference is minimal for normal viewing, sharing and printing.</p></details>
+</section>
+<section><h2>Getting the best result</h2>
+<p>For the cleanest result with the heif to jpg converter, always start from the original photo file rather than a screenshot, a messaging app copy or a previously converted JPG. Originals carry the full resolution and the most detail, so the converted image stays sharp when it is viewed large, printed, or cropped later. Choose a quality around 92 percent for everyday sharing. If the destination has a strict file size limit, reduce the maximum dimension first and only then lower the quality in small steps, checking the output size shown beside each download button. Keep your original files backed up in a safe place, because the JPG is a compatibility copy rather than a replacement archive. Finally, open one converted photo and look at it closely before you submit, send or publish the whole set. A ten second check catches wrong files, sideways images and quality settings that are too low for the purpose.</p></section></div>
+</main>
+<footer class="site-footer"><div class="wrap"><div class="footer-grid">
+<div><strong>HEIC to JPG Converter</strong><br>By <a href="https://akshaypimple459.github.io/" rel="author nofollow noopener">Akshay Pimple</a></div>
+<nav><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a><a href="/disclaimer/">Disclaimer</a><a href="/terms/">Terms</a></nav>
+</div></div></footer>
+<nav class="mobile-dock"><a href="/"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Home</span></a><a href="/batch-heic-to-jpg/"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="13" height="13" rx="2"/><path d="M8 21h11a2 2 0 0 0 2-2V8"/></svg><span>Batch</span></a><a href="/heif-to-jpg/"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M3 17l5-4 4 3 4-3 5 4"/></svg><span>HEIF</span></a><a href="/heic-to-jpeg/"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12"/><path d="M6 11l6 6 6-6"/><path d="M4 21h16"/></svg><span>JPEG</span></a><a href="/about/"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="0.5" fill="currentColor"/></svg><span>About</span></a><a href="/contact/"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>Contact</span></a></nav>
+<script>window.TOOL_TEXT={"loaded": "Loaded", "replace": "Replace", "remove": "Remove", "download": "Download", "day": "Day", "night": "Night", "loadedCount": "photo(s) loaded. Press Convert to JPG.", "ready": "JPG file(s) ready. Download one by one, or save all as a ZIP.", "onlyHeic": "Please choose HEIC or HEIF photos.", "loading": "Loading photos in your browser...", "converting": "Converting in your browser...", "done": "Done. Your JPG files are ready to download.", "doneShort": "Conversion complete", "decodeError": "Could not read this file. It may be damaged or not a real HEIC photo.", "resultEmpty": "Your JPG files will appear here after conversion."};</script>
+<script src="/assets/app.js?v=66b3d349" defer></script>
+</body>
+</html>

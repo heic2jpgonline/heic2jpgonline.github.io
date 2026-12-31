@@ -1,0 +1,12 @@
+# HEIC to JPG Converter
+
+Free browser based tool that converts iPhone HEIC and HEIF photos to JPG locally, with no upload, no sign-up and batch ZIP download.
+
+- Homepage: https://heic2jpgonline.github.io/
+- Batch converter: https://heic2jpgonline.github.io/batch-heic-to-jpg/
+- HEIF to JPG: https://heic2jpgonline.github.io/heif-to-jpg/
+- HEIC to JPEG: https://heic2jpgonline.github.io/heic-to-jpeg/
+- iPhone photo to JPG: https://heic2jpgonline.github.io/iphone-photo-to-jpg/
+- HEIC to JPG for Windows: https://heic2jpgonline.github.io/heic-to-jpg-for-windows/
+- About: https://heic2jpgonline.github.io/about/
+- Contact: https://heic2jpgonline.github.io/contact/
