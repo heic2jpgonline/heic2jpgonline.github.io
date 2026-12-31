@@ -208,21 +208,46 @@ if (typeof document !== "undefined") {
       items.forEach(function (item, idx) {
         var li = document.createElement("li");
         li.className = "file-item";
-        var img = document.createElement("img");
-        img.alt = "";
-        if (item.previewUrl) img.src = item.previewUrl;
+        var thumb = document.createElement("div");
+        thumb.className = "file-thumb";
+        if (item.previewUrl) {
+          var img = document.createElement("img");
+          img.alt = item.file.name;
+          img.src = item.previewUrl;
+          thumb.appendChild(img);
+        } else if (item.error) {
+          var errMark = document.createElement("span");
+          errMark.className = "thumb-error";
+          errMark.textContent = "!";
+          thumb.appendChild(errMark);
+        } else {
+          var spinner = document.createElement("span");
+          spinner.className = "spinner";
+          spinner.setAttribute("aria-hidden", "true");
+          var loadText = document.createElement("span");
+          loadText.className = "thumb-loading";
+          loadText.textContent = t("loadingShort", "Loading...");
+          thumb.appendChild(spinner);
+          thumb.appendChild(loadText);
+        }
         var meta = document.createElement("div");
         meta.className = "file-meta";
         var strong = document.createElement("strong");
         strong.textContent = item.file.name;
-        var badge = document.createElement("span");
-        badge.className = "loaded-badge";
-        badge.textContent = "\u2713 " + t("loaded", "Loaded");
-        strong.appendChild(badge);
+        if (item.bitmap) {
+          var badge = document.createElement("span");
+          badge.className = "loaded-badge";
+          badge.textContent = "\u2713 " + t("loaded", "Loaded");
+          strong.appendChild(badge);
+        }
         var span = document.createElement("span");
         var dims = item.w ? item.w + " x " + item.h + " px, " : "";
         var out = item.output ? " \u2192 " + jpgName(item.file.name) + " (" + formatBytes(item.output.size) + ")" : "";
-        span.textContent = dims + formatBytes(item.file.size) + out + (item.error ? " " + item.error : "");
+        var state = item.error ? " " + item.error
+          : item.output ? " " + t("readyShort", "Ready to download.")
+          : item.bitmap ? " " + t("converting", "Converting in your browser...")
+          : " " + t("loading", "Loading photos in your browser...");
+        span.textContent = dims + formatBytes(item.file.size) + out + state;
         meta.appendChild(strong);
         meta.appendChild(span);
         var btns = document.createElement("div");
@@ -252,22 +277,64 @@ if (typeof document !== "undefined") {
         });
         btns.appendChild(rep);
         btns.appendChild(rem);
-        li.appendChild(img);
+        li.appendChild(thumb);
         li.appendChild(meta);
         li.appendChild(btns);
         list.appendChild(li);
       });
       var ready = items.filter(function (i) { return i.bitmap; }).length;
       var done = items.filter(function (i) { return i.output; }).length;
-      convertBtn.disabled = ready === 0;
+      var pending = items.filter(function (i) { return !i.bitmap && !i.error; }).length;
+      convertBtn.disabled = ready === 0 || converting;
       zipBtn.disabled = done === 0;
-      if (done > 0) {
+      if (done > 0 && pending === 0) {
         resultText.textContent = done + " " + t("ready", "JPG file(s) ready. Download one by one, or save all as a ZIP.");
-      } else if (ready > 0) {
-        resultText.textContent = ready + " " + t("loadedCount", "photo(s) loaded. Press Convert to JPG.");
+      } else if (items.length > 0) {
+        resultText.textContent = t("loading", "Loading photos in your browser...");
       } else {
         resultText.textContent = t("resultEmpty", "Your JPG files will appear here after conversion.");
       }
+    }
+    var converting = false;
+    function convertItem(item) {
+      if (!item.bitmap) return Promise.resolve();
+      var q = clampQuality(quality ? quality.value : 92);
+      var max = maxDim ? Number(maxDim.value) : 0;
+      var size = scaledSize(item.w, item.h, max);
+      var canvas = document.createElement("canvas");
+      canvas.width = size.w;
+      canvas.height = size.h;
+      var ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, size.w, size.h);
+      ctx.drawImage(item.bitmap, 0, 0, size.w, size.h);
+      return canvasBlob(canvas, q).then(function (blob) {
+        if (item.outputUrl) URL.revokeObjectURL(item.outputUrl);
+        item.output = blob;
+        item.outputUrl = URL.createObjectURL(blob);
+        render();
+      });
+    }
+    function convertAll() {
+      var targets = items.filter(function (i) { return i.bitmap; });
+      if (!targets.length || converting) return Promise.resolve();
+      converting = true;
+      render();
+      setStatus(t("converting", "Converting in your browser..."));
+      var chain = Promise.resolve();
+      targets.forEach(function (item) {
+        chain = chain.then(function () { return convertItem(item); });
+      });
+      return chain.then(function () {
+        converting = false;
+        setStatus(t("done", "Done. Your JPG files are ready to download."));
+        showToast("\u2713 " + t("doneShort", "Conversion complete"));
+        render();
+      }).catch(function () {
+        converting = false;
+        setStatus(t("decodeError", "Could not read this file."));
+        render();
+      });
     }
     function addFiles(fileList, replaceAt) {
       var files = Array.prototype.slice.call(fileList || []);
@@ -277,27 +344,48 @@ if (typeof document !== "undefined") {
         return Promise.resolve();
       }
       setStatus(t("loading", "Loading photos in your browser..."));
+      /* Show every selected photo in the list instantly, before decoding. */
+      var newItems = heic.map(function (file) {
+        return { file: file, bitmap: null, w: 0, h: 0, previewUrl: "", output: null, outputUrl: "", error: "" };
+      });
+      if (typeof replaceAt === "number" && replaceAt >= 0 && items[replaceAt] && newItems.length === 1) {
+        var old = items[replaceAt];
+        if (old.previewUrl) URL.revokeObjectURL(old.previewUrl);
+        if (old.outputUrl) URL.revokeObjectURL(old.outputUrl);
+        items[replaceAt] = newItems[0];
+      } else {
+        items = items.concat(newItems);
+      }
+      render();
+      if (window.innerWidth < 760 && list.scrollIntoView) {
+        list.scrollIntoView({ block: "nearest" });
+      }
       var chain = Promise.resolve();
-      heic.forEach(function (file) {
+      newItems.forEach(function (item) {
         chain = chain.then(function () {
-          var item = { file: file, bitmap: null, w: 0, h: 0, previewUrl: "", output: null, outputUrl: "", error: "" };
-          if (typeof replaceAt === "number" && replaceAt >= 0 && items[replaceAt]) {
-            items[replaceAt] = item;
-          } else {
-            items.push(item);
-          }
-          render();
-          return decodeFile(file).then(function (r) {
+          return decodeFile(item.file).then(function (r) {
             item.bitmap = r.bitmap; item.w = r.w; item.h = r.h; item.previewUrl = r.previewUrl;
             render();
-            showToast("\u2713 " + t("loaded", "Loaded") + ": " + file.name);
+            showToast("\u2713 " + t("loaded", "Loaded") + ": " + item.file.name);
+            /* Auto-convert: direct Download appears, no Convert press needed. */
+            return convertItem(item);
           }).catch(function () {
-            item.error = t("decodeError", "Could not read this file. It may be damaged or not a real HEIC photo.");
+            if (!item.bitmap) {
+              item.error = t("decodeError", "Could not read this file. It may be damaged or not a real HEIC photo.");
+            }
             render();
           });
         });
       });
-      return chain.then(function () { setStatus(""); render(); });
+      return chain.then(function () {
+        var done = items.filter(function (i) { return i.output; }).length;
+        if (done > 0) {
+          setStatus(t("done", "Done. Your JPG files are ready to download."));
+        } else if (!items.some(function (i) { return i.error; })) {
+          setStatus("");
+        }
+        render();
+      });
     }
     document.getElementById("open-btn").addEventListener("click", function () { input.click(); });
     input.addEventListener("change", function () { addFiles(input.files); input.value = ""; });
@@ -322,43 +410,20 @@ if (typeof document !== "undefined") {
     document.addEventListener("paste", function (e) {
       if (e.clipboardData && e.clipboardData.files.length) addFiles(e.clipboardData.files);
     });
+    var settingsTimer = null;
+    function settingsChanged() {
+      /* Quality or size changed: re-convert automatically if photos are loaded. */
+      if (!items.some(function (i) { return i.bitmap; })) return;
+      clearTimeout(settingsTimer);
+      settingsTimer = setTimeout(function () { convertAll(); }, 350);
+    }
     if (quality && qualityVal) {
       quality.addEventListener("input", function () { qualityVal.textContent = quality.value + "%"; });
+      quality.addEventListener("change", settingsChanged);
     }
-    convertBtn.addEventListener("click", function () {
-      var q = clampQuality(quality ? quality.value : 92);
-      var max = maxDim ? Number(maxDim.value) : 0;
-      convertBtn.disabled = true;
-      setStatus(t("converting", "Converting in your browser..."));
-      var chain = Promise.resolve();
-      items.forEach(function (item) {
-        if (!item.bitmap) return;
-        chain = chain.then(function () {
-          var size = scaledSize(item.w, item.h, max);
-          var canvas = document.createElement("canvas");
-          canvas.width = size.w;
-          canvas.height = size.h;
-          var ctx = canvas.getContext("2d");
-          ctx.fillStyle = "#ffffff";
-          ctx.fillRect(0, 0, size.w, size.h);
-          ctx.drawImage(item.bitmap, 0, 0, size.w, size.h);
-          return canvasBlob(canvas, q).then(function (blob) {
-            if (item.outputUrl) URL.revokeObjectURL(item.outputUrl);
-            item.output = blob;
-            item.outputUrl = URL.createObjectURL(blob);
-            render();
-          });
-        });
-      });
-      chain.then(function () {
-        setStatus(t("done", "Done. Your JPG files are ready to download."));
-        showToast("\u2713 " + t("doneShort", "Conversion complete"));
-        render();
-      }).catch(function () {
-        setStatus(t("decodeError", "Could not read this file."));
-        render();
-      });
-    });
+    if (maxDim) maxDim.addEventListener("change", settingsChanged);
+    /* Convert button re-converts with current settings. First conversion is automatic. */
+    convertBtn.addEventListener("click", function () { convertAll(); });
     zipBtn.addEventListener("click", function () {
       var done = items.filter(function (i) { return i.output; });
       if (!done.length) return;
