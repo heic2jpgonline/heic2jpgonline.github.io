@@ -142,30 +142,95 @@ if (typeof document !== "undefined") {
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("/sw.js").catch(function () {});
     }
-    var howtoBtn = document.getElementById("howto-btn");
-    var howtoBackdrop = document.getElementById("howto-backdrop");
-    var howtoClose = document.getElementById("howto-close");
-    if (howtoBtn && howtoBackdrop && howtoClose) {
-      var howtoOpen = function () {
-        howtoBackdrop.hidden = false;
-        document.body.style.overflow = "hidden";
-        howtoClose.focus();
+    /* Guided tour (standards section 7): auto-advance in place, no modal. */
+    var tourBtn = document.getElementById("howto-btn");
+    var tourTip = document.getElementById("tour-tip");
+    if (tourBtn && tourTip) {
+      var tourSteps = [];
+      try { tourSteps = JSON.parse(tourBtn.getAttribute("data-steps") || "[]"); } catch (e) { tourSteps = []; }
+      var tourTargets = ["#dropzone", ".result-panel", ".easy-details", "#convert-btn", "#zip-btn", "#reset-btn"];
+      var tourLabel = tourBtn.textContent;
+      var tourRunning = false;
+      var tourIndex = 0;
+      var tourTimer = null;
+      var tourTipTimer = null;
+      var tourHighlighted = null;
+      var tourOpenedDetails = null;
+      var tourClearHighlight = function () {
+        if (tourHighlighted) tourHighlighted.classList.remove("tour-highlight");
+        tourHighlighted = null;
       };
-      var howtoHide = function () {
-        if (howtoBackdrop.hidden) return;
-        howtoBackdrop.hidden = true;
-        document.body.style.overflow = "";
-        howtoBtn.focus();
+      var tourRestoreDetails = function () {
+        if (tourOpenedDetails) tourOpenedDetails.open = false;
+        tourOpenedDetails = null;
       };
-      howtoBtn.addEventListener("click", howtoOpen);
-      howtoClose.addEventListener("click", howtoHide);
-      howtoBackdrop.addEventListener("click", function (e) {
-        if (e.target === howtoBackdrop) howtoHide();
+      var tourShowTip = function (msg, hideAfter) {
+        clearTimeout(tourTipTimer);
+        tourTip.textContent = msg;
+        tourTip.hidden = false;
+        if (hideAfter) tourTipTimer = setTimeout(function () { tourTip.hidden = true; }, hideAfter);
+      };
+      var tourEnd = function (msg, scrollBack) {
+        tourRunning = false;
+        clearTimeout(tourTimer);
+        tourClearHighlight();
+        tourRestoreDetails();
+        tourBtn.textContent = tourLabel;
+        tourBtn.classList.remove("touring");
+        tourBtn.setAttribute("aria-pressed", "false");
+        tourShowTip(msg, 2600);
+        if (scrollBack && tourBtn.scrollIntoView) {
+          tourBtn.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      };
+      var tourStep = function () {
+        if (!tourRunning) return;
+        if (tourIndex >= tourSteps.length) {
+          tourEnd(tourBtn.getAttribute("data-ready") || "Ready to use the tool!", true);
+          return;
+        }
+        var selector = tourTargets[Math.min(tourIndex, tourTargets.length - 1)];
+        var target = null;
+        try { target = document.querySelector(selector); } catch (e) { target = null; }
+        if (target && target.tagName === "DETAILS" && !target.open) {
+          target.open = true;
+          tourOpenedDetails = target;
+        }
+        var rect = target ? target.getBoundingClientRect() : null;
+        if (!target || !rect || (rect.width === 0 && rect.height === 0)) {
+          tourIndex += 1;
+          tourStep();
+          return;
+        }
+        tourClearHighlight();
+        tourHighlighted = target;
+        target.classList.add("tour-highlight");
+        tourShowTip((tourIndex + 1) + ". " + tourSteps[tourIndex], 0);
+        if (target.scrollIntoView) target.scrollIntoView({ behavior: "smooth", block: "center" });
+        tourIndex += 1;
+        tourTimer = setTimeout(tourStep, 3000);
+      };
+      var tourStart = function () {
+        if (!tourSteps.length) {
+          tourShowTip(tourBtn.getAttribute("data-ready") || "Ready to use the tool!", 2600);
+          return;
+        }
+        tourRunning = true;
+        tourIndex = 0;
+        tourBtn.textContent = tourBtn.getAttribute("data-stop") || "\u25a0 Stop Tour";
+        tourBtn.classList.add("touring");
+        tourBtn.setAttribute("aria-pressed", "true");
+        tourStep();
+      };
+      var tourStop = function () {
+        if (!tourRunning) return;
+        tourEnd(tourBtn.getAttribute("data-stopped") || "Tour stopped", false);
+      };
+      tourBtn.addEventListener("click", function () {
+        if (tourRunning) tourStop(); else tourStart();
       });
       document.addEventListener("keydown", function (e) {
-        if (howtoBackdrop.hidden) return;
-        if (e.key === "Escape") howtoHide();
-        if (e.key === "Tab") { e.preventDefault(); howtoClose.focus(); }
+        if (tourRunning && e.key === "Escape") tourStop();
       });
     }
     var drop = document.getElementById("dropzone");
