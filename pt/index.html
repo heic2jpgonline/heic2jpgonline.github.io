@@ -40,7 +40,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/assets/style.css?v=8dc6064f">
+<link rel="stylesheet" href="/assets/style.css?v=2752dacb">
 <script>try{var th=localStorage.getItem("theme");if(th==="night"||th==="day")document.documentElement.setAttribute("data-theme",th);}catch(e){}</script>
 
 </head>
@@ -75,6 +75,7 @@
 <div class="tool-actions">
 <button class="btn" id="convert-btn" type="button" disabled>Converter para JPG</button>
 <button class="quiet" id="reset-btn" type="button">Reiniciar</button>
+<button class="quiet howto-btn" id="howto-btn" type="button" aria-haspopup="dialog" aria-controls="howto-modal"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5A2.5 2.5 0 1 1 12 12.5V14"/><circle cx="12" cy="17" r="0.5" fill="currentColor"/></svg>Como usar</button>
 </div>
 <details class="easy-details"><summary>Mais opções</summary>
 <div class="option-row"><label for="quality">Qualidade JPG: <span id="quality-value">92%</span></label>
@@ -92,6 +93,13 @@
 </div>
 </div>
 </div></div>
+<div class="howto-backdrop" id="howto-backdrop" hidden>
+<div class="howto-modal" id="howto-modal" role="dialog" aria-modal="true" aria-labelledby="howto-title">
+<button class="howto-close" id="howto-close" type="button" aria-label="Fechar">&#10005;</button>
+<h2 id="howto-title">Como usar este conversor</h2>
+<ol class="howto-steps"><li>Toque em Abrir fotos, solte suas fotos HEIC na caixa, cole com Ctrl+V ou toque em Testar exemplo para testar primeiro.</li><li>Aguarde um momento. Cada foto aparece e é convertida para JPG automaticamente.</li><li>Se precisar, abra Mais opções e ajuste a qualidade JPG ou o tamanho máximo.</li><li>Se você mudou um ajuste, toque em Converter para JPG para criar o JPG novamente.</li><li>Toque em Baixar abaixo de cada foto, ou em Baixar tudo em ZIP para salvar todas juntas.</li><li>Toque em Reiniciar para limpar as fotos e começar de novo.</li></ol>
+</div>
+</div>
 <div class="toast" id="toast" role="status"></div>
 <div class="wrap">
 <section><h2>O que é um arquivo HEIC?</h2><p>HEIC é o formato de foto usado pelos iPhones modernos. Ele armazena imagens de alta qualidade em arquivos pequenos, mas muitos programas do Windows, sites e formulários de envio ainda não o aceitam. Converter HEIC para JPG faz com que a foto abra em quase qualquer lugar, incluindo computadores antigos, software de escritório, impressoras, formulários do governo e ferramentas de envio de redes sociais que esperam uma imagem JPG padrão.</p></section>
@@ -208,6 +216,6 @@
 </div></div></footer>
 <nav class="mobile-dock"><a href="/"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Início</span></a><a href="/batch-heic-to-jpg/"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="13" height="13" rx="2"/><path d="M8 21h11a2 2 0 0 0 2-2V8"/></svg><span>Lote</span></a><a href="/heif-to-jpg/"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M3 17l5-4 4 3 4-3 5 4"/></svg><span>HEIF</span></a><a href="/heic-to-jpeg/"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12"/><path d="M6 11l6 6 6-6"/><path d="M4 21h16"/></svg><span>JPEG</span></a><a href="/about/"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="0.5" fill="currentColor"/></svg><span>Sobre</span></a><a href="/contact/"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>Contato</span></a></nav>
 <script>window.TOOL_TEXT={"loaded": "Carregado", "replace": "Substituir", "remove": "Remover", "download": "Baixar", "day": "Dia", "night": "Noite", "loadedCount": "foto(s) carregadas. Toque em Converter para JPG.", "ready": "arquivo(s) JPG prontos. Baixe um a um ou salve tudo em ZIP.", "onlyHeic": "Escolha arquivos de imagem (HEIC, JPG, PNG ou WebP).", "loading": "Carregando fotos no navegador...", "converting": "Convertendo no navegador...", "done": "Pronto. Seus arquivos JPG estão preparados.", "doneShort": "Conversão concluída", "decodeError": "Não foi possível ler este arquivo. Ele pode estar danificado.", "resultEmpty": "Seus arquivos JPG aparecerão aqui após a conversão.", "loadingShort": "Carregando...", "readyShort": "Pronto para baixar."};</script>
-<script src="/assets/app.js?v=f4d5240a" defer></script>
+<script src="/assets/app.js?v=2473aaa5" defer></script>
 </body>
 </html>

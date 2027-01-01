@@ -142,6 +142,32 @@ if (typeof document !== "undefined") {
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("/sw.js").catch(function () {});
     }
+    var howtoBtn = document.getElementById("howto-btn");
+    var howtoBackdrop = document.getElementById("howto-backdrop");
+    var howtoClose = document.getElementById("howto-close");
+    if (howtoBtn && howtoBackdrop && howtoClose) {
+      var howtoOpen = function () {
+        howtoBackdrop.hidden = false;
+        document.body.style.overflow = "hidden";
+        howtoClose.focus();
+      };
+      var howtoHide = function () {
+        if (howtoBackdrop.hidden) return;
+        howtoBackdrop.hidden = true;
+        document.body.style.overflow = "";
+        howtoBtn.focus();
+      };
+      howtoBtn.addEventListener("click", howtoOpen);
+      howtoClose.addEventListener("click", howtoHide);
+      howtoBackdrop.addEventListener("click", function (e) {
+        if (e.target === howtoBackdrop) howtoHide();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (howtoBackdrop.hidden) return;
+        if (e.key === "Escape") howtoHide();
+        if (e.key === "Tab") { e.preventDefault(); howtoClose.focus(); }
+      });
+    }
     var drop = document.getElementById("dropzone");
     if (!drop) return;
     var input = document.getElementById("file-input");

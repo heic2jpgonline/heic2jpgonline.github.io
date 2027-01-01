@@ -31,6 +31,21 @@ a{color:#0b5ed7}
 .btn.small{padding:7px 12px;font-size:13px;border-radius:8px}
 .quiet{background:none;border:0;color:#49617e;font-weight:700;cursor:pointer;padding:8px 6px;font-size:14px}
 .quiet:hover{text-decoration:underline}
+.howto-btn{display:inline-flex;align-items:center;gap:6px;margin-left:auto;border:1px solid #b9c9de;border-radius:999px;background:#eef4fc;color:#123a68;padding:8px 14px}
+.howto-btn:hover{text-decoration:none;background:#d8e5f4}
+[dir=rtl] .howto-btn{margin-left:0;margin-right:auto}
+.howto-backdrop{position:fixed;inset:0;z-index:100;background:rgba(10,25,45,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.howto-backdrop[hidden]{display:none}
+.howto-modal{position:relative;width:100%;max-width:560px;max-height:calc(100dvh - 32px);overflow-y:auto;background:#ffffff;color:#16233a;border:1px solid #dbe4f0;border-radius:16px;box-shadow:0 18px 48px rgba(10,25,45,.35);padding:20px 22px 8px}
+.howto-modal h2{margin:0 44px 12px 0;font-size:22px;line-height:1.25;color:#102a4c}
+[dir=rtl] .howto-modal h2{margin:0 0 12px 44px}
+.howto-close{position:absolute;top:12px;inset-inline-end:12px;width:38px;height:38px;border:1px solid #b9c9de;border-radius:50%;background:#eef4fc;color:#123a68;font-size:16px;font-weight:800;cursor:pointer}
+.howto-close:hover{background:#d8e5f4}
+.howto-steps{counter-reset:howto;list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.howto-steps li{background:#f2f7fe;border:1px solid #dbe4f0;border-radius:12px;padding:12px 14px 12px 52px;position:relative;font-size:15px}
+.howto-steps li::before{counter-increment:howto;content:counter(howto);position:absolute;left:13px;top:11px;width:27px;height:27px;border-radius:50%;background:#0b5ed7;color:#ffffff;font-weight:800;display:flex;align-items:center;justify-content:center}
+[dir=rtl] .howto-steps li{padding:12px 52px 12px 14px}
+[dir=rtl] .howto-steps li::before{left:auto;right:13px}
 .tool-actions{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
 .easy-details{margin-top:14px;border:1px solid #dbe4f0;border-radius:12px;padding:10px 14px;background:#fbfdff}
 .easy-details summary{cursor:pointer;font-weight:800;color:#123a68}
@@ -98,6 +113,13 @@ html[data-theme="night"] .file-thumb{background:#1d3355}
 html[data-theme="night"] .thumb-loading{color:#b9cbdf}
 html[data-theme="night"] .btn.secondary{background:#1d3355;color:#ffffff}
 html[data-theme="night"] .quiet{color:#b9cbdf}
+html[data-theme="night"] .howto-btn{background:#1d3355;color:#ffffff;border-color:#35507a}
+html[data-theme="night"] .howto-btn:hover{background:#27436e}
+html[data-theme="night"] .howto-modal{background:#121f36;color:#e8eff8;border-color:#24375a}
+html[data-theme="night"] .howto-modal h2{color:#ffffff}
+html[data-theme="night"] .howto-close{background:#1d3355;color:#ffffff;border-color:#35507a}
+html[data-theme="night"] .howto-close:hover{background:#27436e}
+html[data-theme="night"] .howto-steps li{background:#0e1a2e;border-color:#24375a}
 html[data-theme="night"] .option-row select{background:#16263f;color:#ffffff;border-color:#35507a}
 html[data-theme="night"] a{color:#8fc1ff}
 html[data-theme="night"] .mobile-page-strip{background:#101d33;border-bottom-color:#24375a}
@@ -139,6 +161,10 @@ html[data-theme="night"] .mobile-dock a{color:#cfe0f4}
  .dropzone strong{font-size:16px}
  .btn{padding:10px 18px}
  .tool-actions{margin-top:10px}
+ .howto-btn{padding:8px 12px}
+ .howto-backdrop{padding:12px}
+ .howto-modal{max-height:calc(100dvh - 24px);padding:16px 16px 6px}
+ .howto-modal h2{font-size:20px}
  .easy-details{margin-top:10px;padding:8px 12px}
  .result-panel{min-height:112px;padding:12px}
  .result-panel h2{font-size:17px;margin-bottom:4px}
